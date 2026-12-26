@@ -12,7 +12,7 @@ function run(buf) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
   fs.mkdirSync(path.join(d, 'in')); fs.mkdirSync(path.join(d, 'out'));
   fs.writeFileSync(path.join(d, 'in', 't.in'), buf);
-  execFileSync(process.execPath, [path.join(__dirname, 'main.js')], { env: { ...process.env, MAKEFUN_INPUT_DIR: path.join(d, 'in'), MAKEFUN_OUTPUT_DIR: path.join(d, 'out') } });
+  execFileSync(process.execPath, [path.join(__dirname, 'main.ts')], { env: { ...process.env, MAKEFUN_INPUT_DIR: path.join(d, 'in'), MAKEFUN_OUTPUT_DIR: path.join(d, 'out') } });
   return fs.readFileSync(path.join(d, 'out', 't.out'));
 }
 let pass = 0, fail = 0;
